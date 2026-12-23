@@ -3,13 +3,23 @@
 This is just a fun project, replicating the feature
 set of [IBM PC DOS 1.1](https://en.wikipedia.org/wiki/IBM_PC_DOS#PC_DOS_1.x) using [FreeDOS](https://freedos.org). No pun intended.
 
-# Disk Images
+# Why? What for? Sounds useless?
 
-A set of premade disk images are available:
+It's an homage to IBM PC DOS 1.1.
 
-* [160K](Disk%20Images/160K)
-* [180K](Disk%20Images/180K)
-* [360K](Disk%20Images/360K)
+I had just acquired an original and almost pristine set of PC DOS 1.1
+and had this weird idea of making a modern(ish) FreeDOS homage.
+
+There's no use, and no other reason than that except just
+making it happen for fun.
+
+
+# Okay, get me the Disk Images!
+
+You can download the disk images for 160K, 180K, 320K and 360K
+floppies from the [release section](https://github.com/gpdm/TPC-FreeDOS-PCDOS1.1-HomageEdition/releases).
+
+Intermediate builds are available through [GitHub Actions](https://github.com/gpdm/TPC-FreeDOS-PCDOS1.1-HomageEdition/actions)
 
 
 # What's included?
@@ -17,27 +27,51 @@ A set of premade disk images are available:
 Basically, all binary files found on the original IBM PC DOS 1.1
 floppy disk were replaced by their FreeDOS counterparts.
 
-# What's NOT included?
+| IBM PC DOS 1.1 | FreeDOS Homage Edition |
+|----------------|------------------------|
+| IBMBIO.COM     | KERNEL.SYS             |
+| IBMDOS.COM     | KERNEL.SYS             |
+| COMMAND.COM    | COMMAND.COM            |
+| FORMAT.COM     | FORMAT.EXE             |
+| CHKDSK.COM     | CHKDSK.EXE             |
+| SYS.COM        | SYS.COM                |
+| DISKCOPY.COM   | DISKCOPY.EXE           |
+| DISKCOMP.COM   | DISKCOMP.COM           |
+| COMP.COM       | COMP.COM               |
+| EXE2BIN.EXE    | EXE2BIN.COM            |
+| MODE.COM       | MODE.COM               |
+| EDLIN.COM      | EDLIN.EXE              |
+| DEBUG.COM      | DEBUG.COM              |
+| LINK.EXE       | (1)                    |
+| BASIC.COM      | (2)                    |
+| BASICA.COM     | (2)                    |
+| ART.BAS        | (3)                    |
+| SAMPLES.BAS    | (3)                    |
+| MORTGAGE.BAS   | (3)                    |
+| COLORBAR.BAS   | (3)                    |
+| CALENDAR.BAS   | (3)                    |
+| MUSIC.BAS      | (3)                    |
+| DONKEY.BAS     | (3)                    |
+| CIRCLE.BAS     | (3)                    |
+| PIECHART.BAS   | (3)                    |
+| SPACE.BAS      | (3)                    |
+| BALL.BAS       | (3)                    |
+| COMM.BAS       | (3)                    |
+|                | CONFIG.SYS             |
 
-I left-out the .BAS files found in IBM PC DOS 1.1,
-and also `basic.com` and `basica.com`.
 
-I could have included [GWBASIC](https://github.com/microsoft/GW-BASIC),
-as this was opensourced by Microsoft, but I left it out for now.
+(1) I left out `LINK.EXE`, as I didn't include a replacement
+for Microsoft's linker.
 
-No modern-day basic replacement was included because of the size.
+(2) I left out `BASIC.COM` and `BASICA.COM`. I could have
+included [GW-BASIC](https://github.com/microsoft/GW-BASIC),
+as Microsoft released the source code, but I left it out for now.
+I didn't include a modern BASIC replacement either, due to its size.
+After all, I originally wanted everything to fit on 160K, 180K
+and 360K floppies.
 
-I wanted to make it fit to 160k, 180k and 360k media.
-
-
-# Why? What for? Sounds useless?
-
-It's an homage to IBM PC DOS 1.1.
-I just acquired an original and almost pristine set of PC DOS 1.1
-and had this weird idea of making a modern-day'ish FreeDOS homage.
-
-There's no use, and no other reason than that except just
-making it happen for fun.
+(3) With no BASIC interpreter included, I also left out the
+`.BAS` sample programs found on the original IBM PC DOS 1.1 floppy.
 
 
 # But what about all the other FreeDOS utilities? What about fdisk, ....?
@@ -46,16 +80,18 @@ As I said, it's an homage to IBM PC DOS 1.1, and as such it's a 1:1
 replacement of the tools and commands that were available in this release.
 
 So I didn't include anything else on purpose.
-It's the idea to experience FreeDOS the way as if it were PC DOS 1.1.
+The idea is to experience FreeDOS as if it were PC DOS 1.1.
 
 
-# How to make it myself?
+# How do I make the disks myself?
 
-There's this [MKPCDHDE.BAT](MKPCDHDE.BAT) file, which works by copying
-the files found in `C:\FreeDOS\BIN` onto the selected floppy disk media.
+In case you don't want to go with my prebuilt images, you can build the distro yourself.
 
-So you need a running FreeDOS on your hard drive, that's all,
-all the files are directly taken from there.
+I originally used a DOS batch file, `MKPCDHDE.BAT` to run from a normal
+DOS machine or VM to create those floppy disks.
 
-I used FreeDOS 1.3 as a basic, but any release of FreeDOS will work.
+But it's too tedious, so I replaced it with a shell script, [build.sh](build.sh).
 
+On Linux or macOS, just run `./build.sh` from the project directory.
+The script downloads the FreeDOS files and creates the disk images
+for all four formats in `BUILD/images`.
