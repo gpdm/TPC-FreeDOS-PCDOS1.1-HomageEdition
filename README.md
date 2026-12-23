@@ -89,3 +89,11 @@ But it's too tedious, so I replaced it with a shell script, [build.sh](build.sh)
 On Linux or macOS, just run `./build.sh` from the project directory.
 The script downloads the FreeDOS files and creates the disk images
 for all four formats in `BUILD/images`.
+
+## Sources and licensing
+
+The original FreeDOS "PC DOS 1.1" Homage Edition scripts, configuration files and documentation are licensed under the [MIT License](LICENSE).
+
+All third party components retain their respective licenses. The upstream packages, versions, checksums and source URLs are listed in [sources.conf](sources.conf).
+
+See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for further details.
