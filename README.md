@@ -43,8 +43,8 @@ floppy disk were replaced by their FreeDOS counterparts.
 | EDLIN.COM      | EDLIN.EXE              |
 | DEBUG.COM      | DEBUG.COM              |
 | LINK.EXE       | WARPLINK.EXE           |
-| BASIC.COM      | (2)                    |
-| BASICA.COM     | (2)                    |
+| BASIC.COM      | GWBASIC.EXE (2)        |
+| BASICA.COM     | GWBASICA.EXE (2)       |
 | ART.BAS        | (3)                    |
 | SAMPLES.BAS    | (3)                    |
 | MORTGAGE.BAS   | (3)                    |
@@ -59,16 +59,14 @@ floppy disk were replaced by their FreeDOS counterparts.
 | COMM.BAS       | (3)                    |
 | -              | CONFIG.SYS             |
 
-(2) I left out `BASIC.COM` and `BASICA.COM`. I could have
-included [GW-BASIC](https://github.com/microsoft/GW-BASIC),
-as Microsoft released the source code, but I left it out for now.
-I didn't include a modern BASIC replacement either, due to its size.
-After all, I originally wanted everything to fit on 160K, 180K
-and 360K floppies.
+(2) I left out `BASIC.COM` and `BASICA.COM`, even though I could have taken
+them Microsoft's own [MS-DOS repository](https://github.com/microsoft/MS-DOS).
 
-(3) With no BASIC interpreter included, I also left out the
-`.BAS` sample programs found on the original IBM PC DOS 1.1 floppy.
+Microsoft did however also open source [GWBASIC](https://github.com/microsoft/GW-BASIC).
+Hence I include [Tk Chia's GWBASIC](https://codeberg.org/tkchia/GW-BASIC).
 
+(3) The .BAS files are the original files as included over 40 years ago
+and open-sourced by Microsoft in their [MS-DOS repository](https://github.com/microsoft/MS-DOS).
 
 # But what about all the other FreeDOS utilities? What about fdisk, ....?
 

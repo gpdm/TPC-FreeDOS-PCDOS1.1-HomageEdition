@@ -1,0 +1,323 @@
+TPC's FreeDOS PC DOS 1.1 Homage Edition
+Third Party Notices
+
+This project recreates the collection of programs shipped with IBM PC DOS
+1.1 using FreeDOS and other independently distributed software. Each
+component keeps its own copyright and license. This is an independent
+hobby project.
+
+The image manifests list the files on each floppy. The build records
+upstream URLs, versions and checksums in sources.conf. The companion
+archive THIRD_PARTY.zip contains this notice, license texts and source
+packages. Keep it with the release when sharing the disk images.
+
+
+1. System files
+
+FreeDOS kernel 2046 and SYS 3.6f
+  KERNEL.SYS and SYS.COM from ke2046_86f16.zip, for 8086 and FAT12/FAT16.
+  Copyright (C) 1995-2023 Pasquale J. Villani and The FreeDOS Project.
+  DOS-C copyright (c) 1995, 1996 Pasquale J. Villani.
+  SYS copyright (c) 1991 Pasquale J. Villani.
+  Additional contributions by the FreeDOS kernel developers.
+  GNU General Public License, version 2. Individual files also permit
+  later versions where stated in their headers.
+  Source in SOURCE/ke2046s.zip
+  https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/dos/kernel/2046/ke2046s.zip
+
+FreeDOS boot sector
+  DOS-C boot code, copyright (c) 1997 Svante Frey. All Rights Reserved.
+  GNU General Public License, version 2 or later.
+  The build takes the first sector of 720k/x86BOOT.img from the FreeDOS
+  1.4 Floppy Edition. On the first disk of each set, mformat supplies the
+  filesystem parameters, volume label and serial number for that image.
+  The FAT12 boot code corresponds to the FreeDOS 2043 SYS template.
+  See boot/boot.asm and sys/sys.c in SOURCE/ke2043s.zip.
+  https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/dos/kernel/2043/ke2043s.zip
+
+SvarCOM 2025.1
+  COMMAND.COM, the standard shell on these disks.
+  Copyright (C) 2021-2025 Mateusz Viste.
+  MIT License. The notice from command.c appears in section 6.
+  Package svarcom.zip
+  https://svardos.org/svarcom/
+
+FreeCOM 0.85a
+  Alternative COMMAND.COM for builds that select FreeCOM in files.conf.
+  Copyright (C) 1994-2005 Tim Norman and others.
+  GNU General Public License, version 2 or later.
+  The SUPPL library is copyright (C) 1996-2000 Steffen Kaiser,
+  GNU Library General Public License, version 2 or later.
+  Package freecom-0.85a-command.zip
+  https://github.com/FDOS/freecom
+
+
+2. DOS utilities
+
+CHKDSK.EXE, FreeDOS CHKDSK beta 0.9.2
+  Copyright (C) 2002, 2003, 2009 Imre Leber and other contributors.
+  GNU General Public License, version 2 or later.
+  Includes DISKLIB code, copyright (C) 1998 Gregg Jennings.
+  The original DISKLIB beta README describes restrictions on distribution.
+  Jennings subsequently gave FreeDOS and others permission to use the
+  code for any purpose. Both documents are preserved in the CHKDSK
+  sources. See also LICENSES/DISKLIB.TXT and LICENSES/DISKLIB-README.TXT.
+  Package chkdsk.zip
+
+COMP.COM, COMP 1.04a
+  Copyright (c) 2003 Paul Vojta.
+  MIT License. See the author's notice in section 6.
+  Package comp.zip
+
+DEBUG.COM, DEBUG 2.51
+  Copyright (c) 1995-2003 Paul Vojta.
+  MIT License. See the author's notice in section 6.
+  Andreas Grech (Japheth) placed his extensions in the public domain.
+  The other copyrights remain in effect.
+  Package debug.zip
+
+DISKCOMP.COM, Free DiskComp, 6 June 2003
+  Copyright (C) 1999 Michal Meller. Changes in 2003 by Eric Auer.
+  GNU General Public License, version 2 or later.
+  Includes the MD5 implementation by L. Peter Deutsch.
+  Copyright (C) 1999 Aladdin Enterprises. See section 7.
+  Package diskcomp.zip
+
+DISKCOPY.EXE, FreeDOS DISKCOPY beta 0.95
+  Copyright (C) 1998 Matthew Stanford.
+  Copyright (C) 1999-2004, 2008 Imre Leber.
+  GNU General Public License, version 2 or later.
+  IO95, copyright (C) 2000 Steffen Kaiser, is distributed under the
+  GNU Library General Public License, version 2 or later.
+  CATS, copyright (C) 1999, 2000, 2001 Jim Hall, is distributed under
+  the GNU Lesser General Public License, version 2.1 or later.
+  Package diskcopy.zip
+
+EDLIN.EXE, FreeDOS EDLIN 2.24
+  Copyright (C) 2003 Gregory Pietsch.
+  GNU General Public License, version 2 or later.
+  The source package includes memory allocation routines copyright
+  (C) 1997, 1998 Free Software Foundation, Inc.
+  Package edlin.zip
+
+EXE2BIN.COM, EXE2BIN 1.5a
+  Open Watcom Project. FreeDOS port credited to ramax@maks.bhg.ru.
+  Portions Copyright (c) 1983-2002 Sybase, Inc. All Rights Reserved.
+  Sybase Open Watcom Public License, version 1.0.
+  Package exe2bin.zip
+
+  SOURCE CODE AVAILABILITY
+  The source code for EXE2BIN is available under the Sybase Open Watcom
+  Public License, version 1.0, in SOURCE/EXE2BIN/ in THIRD_PARTY.zip
+  and in the same directory of the upstream package at
+  https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/repositories/1.4/base/exe2bin.zip
+  The full terms and warranty disclaimer are in LICENSES/WATCOM.TXT.
+
+FORMAT.EXE, FreeDOS FORMAT 0.92
+  Copyright 1999-2006. Written by Brian E. Reifsnyder, with contributions
+  from Eric Auer and other FreeDOS developers.
+  GNU General Public License, version 2.
+  Package format13.zip from the FreeDOS 1.3 repository.
+
+MODE.COM, FreeDOS MODE 2015-11-25a
+  Copyright (C) 1994-1995 K. Heidenstrom.
+  Portions copyright (C) 2003-2005 Eric Auer.
+  GNU General Public License, version 2. Individual files also permit
+  later versions where stated in their headers.
+  Package mode.zip
+
+  Both FORMAT and MODE include a DOS-C printf implementation,
+  copyright (c) 1995 Pasquale J. Villani, distributed under the
+  GNU General Public License, version 2 or later.
+
+
+3. Linker
+
+WARPLINK.EXE, WarpLink 2.70
+  Michael Devore released his WarpLink code into the public domain on
+  4 November 1999, without support or warranty. The release applies to
+  his work. Optional development components owned by other parties
+  retain their own copyrights. This edition uses only WARPLINK.EXE.
+  Package wl27.zip. See LICENSES/WARPLINK.TXT for the author's READ.ME.
+
+
+4. BASIC interpreter and sample programs
+
+GWBASIC.EXE, Microsoft GW-BASIC, 1983
+  DOS build by TK Chia, 5 October 2026, GWB26A05.ZIP.
+  Copyright (c) Microsoft Corporation.
+  Original source credits include Bill Gates and Paul Allen (1975)
+  and Microsoft (1981, 1982).
+  (C) Copyright D. Spinellis, S. Gros, T.K. Chia 2020--2022
+  MIT License. See section 6.
+  https://github.com/microsoft/GW-BASIC
+  https://gitlab.com/tkchia/GW-BASIC
+  https://codeberg.org/tkchia/GW-BASIC/releases/download/20261005/GWB26A05.ZIP
+
+IBM Personal Computer BASIC samples
+  ART.BAS       BALL.BAS       CALENDAR.BAS    CIRCLE.BAS
+  COLORBAR.BAS  COMM.BAS       DONKEY.BAS      MORTGAGE.BAS
+  MUSIC.BAS     PIECHART.BAS   SAMPLES.BAS     SPACE.BAS
+
+  These are the original tokenized files from v1.25/bin in Microsoft's
+  MS-DOS repository, revision 2d04cacc5322951f187bb17e017c12920ac8ebe2.
+  Microsoft publishes the repository under the MIT License in section 6.
+  The programs retain the original IBM notices, including
+
+      (C)Copyright IBM Corp 1981, 1982
+      Licensed Material - Program Property of IBM
+
+  The programs credit Glenn Stuart Dardick for ART, COLORBAR and MORTGAGE,
+  M. C. Rojas for COMM, and R. Heiney and M. Hallerman for SPACE.
+  The interpreter and sample programs come from separate releases.
+  Package msdos-2d04cacc.zip
+  https://github.com/microsoft/MS-DOS/tree/2d04cacc5322951f187bb17e017c12920ac8ebe2/v1.25/bin
+  https://github.com/microsoft/MS-DOS/blob/2d04cacc5322951f187bb17e017c12920ac8ebe2/LICENSE
+
+
+5. Compression and source packages
+
+UPX, the Ultimate Packer for eXecutables
+  By Markus F. X. J. Oberhumer, Laszlo Molnar and John F. Reiser.
+  The build can compress selected programs with UPX. Some upstream
+  packages already contain compressed executables. These files include
+  a decompression stub. Each program retains its own license.
+  UPX and UCL are distributed under the GNU General Public License,
+  version 2 or later, with a special exception for executables packed
+  with unmodified UPX and its unmodified stub. See LICENSES/UPX.TXT.
+  https://upx.github.io/upx-license.html
+
+The companion archive THIRD_PARTY.zip contains the following directories.
+
+  SOURCE/     FreeDOS kernel and boot sources, plus the source files
+              supplied in the utility and shell packages. Extract each
+              nested SOURCES.ZIP to access the upstream source tree.
+  LICENSES/   GNU GPL version 2, GNU Library GPL version 2, GNU Lesser
+              GPL version 2.1, Sybase Open Watcom Public License 1.0
+              and additional upstream notices.
+  DOC/        Selected upstream credits and package documentation.
+
+The upstream file headers give the terms for individual contributions.
+Programs distributed under the GNU licenses come without any warranty,
+including the implied warranties of merchantability or fitness for a
+particular purpose. See the respective licenses for details.
+
+
+6. MIT license notices
+
+SvarCOM 2025.1, from command.c
+
+Copyright (C) 2021-2025 Mateusz Viste
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+COMP 1.04a, from comp.asm
+
+Copyright (c) 2003  Paul Vojta
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL PAUL VOJTA OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+DEBUG 2.51, from debug.asm
+
+Copyright (c) 1995-2003  Paul Vojta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+PAUL VOJTA BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Microsoft MS-DOS samples and GW-BASIC, including TK Chia's build
+
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
+
+
+7. DISKCOMP, notice from md5.c
+
+Copyright (C) 1999 Aladdin Enterprises.  All rights reserved.
+
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+
+  L. Peter Deutsch
+  ghost@aladdin.com
