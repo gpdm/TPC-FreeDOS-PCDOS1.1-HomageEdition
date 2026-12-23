@@ -42,7 +42,7 @@ floppy disk were replaced by their FreeDOS counterparts.
 | MODE.COM       | MODE.COM               |
 | EDLIN.COM      | EDLIN.EXE              |
 | DEBUG.COM      | DEBUG.COM              |
-| LINK.EXE       | (1)                    |
+| LINK.EXE       | WARPLINK.EXE           |
 | BASIC.COM      | (2)                    |
 | BASICA.COM     | (2)                    |
 | ART.BAS        | (3)                    |
@@ -57,11 +57,7 @@ floppy disk were replaced by their FreeDOS counterparts.
 | SPACE.BAS      | (3)                    |
 | BALL.BAS       | (3)                    |
 | COMM.BAS       | (3)                    |
-|                | CONFIG.SYS             |
-
-
-(1) I left out `LINK.EXE`, as I didn't include a replacement
-for Microsoft's linker.
+| -              | CONFIG.SYS             |
 
 (2) I left out `BASIC.COM` and `BASICA.COM`. I could have
 included [GW-BASIC](https://github.com/microsoft/GW-BASIC),
