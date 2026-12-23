@@ -1,4 +1,4 @@
-# TPC's FreeDOS PC DOS 1.1 HomageEdition
+# TPC's FreeDOS "PC DOS 1.1 Homage Edition"
 
 This is just a fun project, replicating the feature
 set of [IBM PC DOS 1.1](https://en.wikipedia.org/wiki/IBM_PC_DOS#PC_DOS_1.x) using [FreeDOS](https://freedos.org). No pun intended.
@@ -10,7 +10,7 @@ It's an homage to IBM PC DOS 1.1.
 I had just acquired an original and almost pristine set of PC DOS 1.1
 and had this weird idea of making a modern(ish) FreeDOS homage.
 
-There's no use, and no other reason than that except just
+There's no real use for it, and no other reason than that except just
 making it happen for fun.
 
 
