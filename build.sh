@@ -25,7 +25,7 @@ FILE_ROWS=()
 PAYLOAD_FILES=()
 DISK_FILES=()
 BOOT_FILES=
-BASIC_FILES=
+COMMON_FILES=
 
 # -----------------------
 # Functions
@@ -314,7 +314,7 @@ load_files () {
     esac
 
     case "$targets" in
-      boot|util|basic) ;;
+      boot|util|common) ;;
       *) die "invalid build target: $targets ($file)" ;;
     esac
 
@@ -356,7 +356,7 @@ prepare_payload () {
 
   PAYLOAD_FILES=()
   BOOT_FILES=
-  BASIC_FILES=
+  COMMON_FILES=
   mkdir -p "$payload"
 
   for row in "${FILE_ROWS[@]}"; do
@@ -384,7 +384,7 @@ prepare_payload () {
 
     case "$targets" in
       boot)   BOOT_FILES+=" $dest" ;;
-      basic)  BASIC_FILES+=" $dest"; continue ;;
+      common) COMMON_FILES+=" $dest"; continue ;;
     esac
     PAYLOAD_FILES+=("$dest")
   done
@@ -569,7 +569,7 @@ try_file () {
 
   while IFS= read -r dependency; do
     [ -n "$dependency" ] || continue
-    [[ " $BASIC_FILES " == *" $dependency "* ]] || die "missing BASIC file: $dependency ($file)"
+    [[ " $COMMON_FILES " == *" $dependency "* ]] || die "missing common file: $dependency ($file)"
     [[ " ${DISK_FILES[*]-} " != *" $dependency "* ]] || continue
     group+=("$dependency")
     paths+=("$payload/$dependency")
@@ -621,9 +621,6 @@ build_images () {
     done
     finish_image "$payload" "$size" "$boot" "${DISK_FILES[@]}"
   done
-
-  cp "$SOURCES_FILE" "$FILES_FILE" "$DEPENDENCIES_FILE" "$OUTPUT_DIR/"
-  (cd "$OUTPUT_DIR" && shasum -a 256 ./*/*.IMG > SHA256SUMS)
 }
 
 # Function: publish_outputs
