@@ -1,4 +1,4 @@
-name: Build PC DOS 1.1 Homage Edition
+name: Build FreeDOS "PC DOS 1.1 Homage Edition"
 
 on:
   push:

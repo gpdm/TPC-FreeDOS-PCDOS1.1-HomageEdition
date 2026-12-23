@@ -1,0 +1,46 @@
+name: Draft FreeDOS "PC DOS 1.1 Homage Edition" release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Download disk images and manifests
+        uses: actions/download-artifact@v4
+        with:
+          name: TPC-FreeDOS-PCDOS1.1-HomageEdition
+          path: images
+
+      - name: Prepare release packages
+        run: |
+          mkdir -p release
+          for size in 160 180 320 380; do
+            zip -j "release/TPC-FreeDOS-PCDOS1.1-HomageEdition-${GITHUB_REF_NAME}-${size}K.zip" \
+              images/"$size"/*.img \
+              images/"$size"/*.img.manifest.txt \
+              THIRD_PARTY_NOTICES.txt
+          done
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*.zip \
+            --draft --verify-tag --generate-notes
