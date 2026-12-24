@@ -77,24 +77,6 @@ prepare_payload () {
   [[ " $BOOT_FILES " == *" COMMAND.COM "* ]] || die "COMMAND.COM must be a boot file"
 }
 
-# Function: make_image
-# Format the next floppy. Only disk 1 gets the FreeDOS boot sector.
-make_image () {
-  local size="$1" number="$2" label="FDPCD11HE_$2"
-  local img
-  printf -v img '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
-  local opts=(-i "$img" -C -f "$size" -v "$label")
-
-  mkdir -p "$OUTPUT_DIR/${size}K"
-  if [ "$number" = 1 ]; then
-    opts+=(-B "$STAGE_DIR/boot.bin")
-  fi
-  mformat "${opts[@]}" :: || die "cannot format $img"
-  [ "$(bytes "$img")" = "$((size * 1024))" ] || die "wrong image size: ${img##*/}"
-  DISK_FILES=()
-  IMAGE="$img"
-}
-
 # Function: try_file
 # Like TCPDiag's try_driver, try the file and its dependencies on a copy.
 # Only commit the copy when the whole group fits.
@@ -137,7 +119,9 @@ build_images () {
     prepare_payload "$payload" "$size"
     number=1
     boot=yes
-    make_image "$size" "$number"
+    printf -v IMAGE '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
+    make_image "$IMAGE" "$size" "FDPCD11HE_$number" "$boot"
+    DISK_FILES=()
 
     for file in "${PAYLOAD_FILES[@]}"; do
       dependencies="$(awk -F: -v file="$file" '$1 == file {sub(/\r$/, "", $2); gsub(/,/, "\n", $2); print $2}' "$DEPENDENCIES_FILE" | sort -u)"
@@ -150,7 +134,9 @@ build_images () {
         finish_image "$payload" "$IMAGE" "$size" "$boot" "${DISK_FILES[@]}"
         number=$((number + 1))
         boot=no
-        make_image "$size" "$number"
+        printf -v IMAGE '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
+        make_image "$IMAGE" "$size" "FDPCD11HE_$number" "$boot"
+        DISK_FILES=()
         try_file "$payload" "$IMAGE" "$file" "$dependencies" ||
           die "$file and its dependencies do not fit an empty $size KiB disk"
       fi
