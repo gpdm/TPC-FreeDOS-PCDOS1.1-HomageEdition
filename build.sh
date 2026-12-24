@@ -95,24 +95,6 @@ make_image () {
   IMAGE="$img"
 }
 
-# Function: finish_image
-# Write the manifest and report after all files have been added.
-finish_image () {
-  local payload="$1" size="$2" boot="$3"
-  local img="$IMAGE" actual
-  shift 3
-
-  actual="$(free_bytes "$img")" || die "cannot determine free space: ${img##*/}"
-  write_manifest "$payload" "$img" "$size" "$boot" "$actual" "$@" || die "cannot write manifest: $img"
-  {
-    echo
-    echo "$size KiB payload (bytes):"
-    report_payload "$payload" "$@"
-    echo "format: ${img##*/} ($size KiB)"
-    mdir -i "$img" :: || die "cannot list image: $img"
-  } | tee -a "$img.manifest.txt" || die "cannot write image report: $img"
-}
-
 # Function: try_file
 # Like TCPDiag's try_driver, try the file and its dependencies on a copy.
 # Only commit the copy when the whole group fits.
@@ -165,7 +147,7 @@ build_images () {
         try_file "$payload" "$IMAGE" "$file" "$dependencies" ||
           die "boot file $file does not fit disk 1 ($size KiB)"
       elif ! try_file "$payload" "$IMAGE" "$file" "$dependencies"; then
-        finish_image "$payload" "$size" "$boot" "${DISK_FILES[@]}"
+        finish_image "$payload" "$IMAGE" "$size" "$boot" "${DISK_FILES[@]}"
         number=$((number + 1))
         boot=no
         make_image "$size" "$number"
@@ -173,7 +155,7 @@ build_images () {
           die "$file and its dependencies do not fit an empty $size KiB disk"
       fi
     done
-    finish_image "$payload" "$size" "$boot" "${DISK_FILES[@]}"
+    finish_image "$payload" "$IMAGE" "$size" "$boot" "${DISK_FILES[@]}"
   done
 }
 
