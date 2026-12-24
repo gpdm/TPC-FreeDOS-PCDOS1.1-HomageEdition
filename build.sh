@@ -79,8 +79,8 @@ build_images () {
     COMMON_FILES=(${SELECTED_FILES[@]+"${SELECTED_FILES[@]}"})
     select_payload_files boot util "$size"
 
-    [ "${SELECTED_FILES[0]:-}" = KERNEL.SYS ] || die "KERNEL.SYS must be first"
-    [[ " ${BOOT_FILES[*]-} " == *" COMMAND.COM "* ]] || die "COMMAND.COM must be a boot file"
+    validate_boot_payload ${SELECTED_FILES[@]+"${SELECTED_FILES[@]}"}
+    validate_boot_payload ${BOOT_FILES[@]+"${BOOT_FILES[@]}"}
 
     number=1
     boot=yes
