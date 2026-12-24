@@ -24,58 +24,14 @@ PINS=()
 FILE_ROWS=()
 PAYLOAD_FILES=()
 DISK_FILES=()
-BOOT_FILES=
-COMMON_FILES=
+BOOT_FILES=()
+COMMON_FILES=()
 
 source "$PROJECT_DIR/lib/build/common.sh"
 
 # -----------------------
 # Functions
 # -----------------------
-
-# Function: prepare_payload
-# Assemble the selected edition from the central distribution file table.
-# Populate the file list used for image creation.
-# Parameters:
-# - $1: Payload directory
-# - $2: Floppy format in KiB
-prepare_payload () {
-  local payload="$1" format="$2"
-  local row file component member targets upx dest out
-
-  PAYLOAD_FILES=()
-  BOOT_FILES=
-  COMMON_FILES=
-  mkdir -p "$payload"
-
-  for row in "${FILE_ROWS[@]}"; do
-    IFS='|' read -r file component member targets upx <<< "$row"
-
-    dest="$file"
-    out="$payload/$dest"
-    [ ! -e "$out" ] || die "duplicate destination: $dest ($format)"
-    mkdir -p "${out%/*}"
-
-    if [ "$component" = dist ]; then
-      copy_distfile "$file" "$out" "$format"
-    else
-      extract "$component" "${member:-${file##*/}}" "$out"
-    fi
-
-    if [ "$upx" = yes ] && [ "$UPX_MODE" = yes ]; then
-      compress_payload "$payload" "$dest"
-    fi
-
-    case "$targets" in
-      boot)   BOOT_FILES+=" $dest" ;;
-      common) COMMON_FILES+=" $dest"; continue ;;
-    esac
-    PAYLOAD_FILES+=("$dest")
-  done
-
-  [ "${PAYLOAD_FILES[0]:-}" = KERNEL.SYS ] || die "KERNEL.SYS must be first"
-  [[ " $BOOT_FILES " == *" COMMAND.COM "* ]] || die "COMMAND.COM must be a boot file"
-}
 
 # Function: try_file
 # Like TCPDiag's try_driver, try the file and its dependencies on a copy.
@@ -87,7 +43,7 @@ try_file () {
 
   while IFS= read -r dependency; do
     [ -n "$dependency" ] || continue
-    [[ " $COMMON_FILES " == *" $dependency "* ]] || die "missing common file: $dependency ($file)"
+    [[ " ${COMMON_FILES[*]-} " == *" $dependency "* ]] || die "missing common file: $dependency ($file)"
     [[ " ${DISK_FILES[*]-} " != *" $dependency "* ]] || continue
     group+=("$dependency")
     paths+=("$payload/$dependency")
@@ -116,17 +72,26 @@ build_images () {
 
   for size in "${SIZES[@]}"; do
     payload="$STAGE_DIR/payload-$size"
-    prepare_payload "$payload" "$size"
+    prepare_payload "$payload" "$size" boot util common "$size"
+    select_payload_files boot
+    BOOT_FILES=(${SELECTED_FILES[@]+"${SELECTED_FILES[@]}"})
+    select_payload_files common
+    COMMON_FILES=(${SELECTED_FILES[@]+"${SELECTED_FILES[@]}"})
+    select_payload_files boot util "$size"
+
+    [ "${SELECTED_FILES[0]:-}" = KERNEL.SYS ] || die "KERNEL.SYS must be first"
+    [[ " ${BOOT_FILES[*]-} " == *" COMMAND.COM "* ]] || die "COMMAND.COM must be a boot file"
+
     number=1
     boot=yes
     printf -v IMAGE '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
     make_image "$IMAGE" "$size" "FDPCD11HE_$number" "$boot"
     DISK_FILES=()
 
-    for file in "${PAYLOAD_FILES[@]}"; do
+    for file in "${SELECTED_FILES[@]}"; do
       dependencies="$(awk -F: -v file="$file" '$1 == file {sub(/\r$/, "", $2); gsub(/,/, "\n", $2); print $2}' "$DEPENDENCIES_FILE" | sort -u)"
 
-      if [[ " $BOOT_FILES " == *" $file "* ]]; then
+      if [[ " ${BOOT_FILES[*]-} " == *" $file "* ]]; then
         [ "$number" = 1 ] || die "boot file $file must be on disk 1"
         try_file "$payload" "$IMAGE" "$file" "$dependencies" ||
           die "boot file $file does not fit disk 1 ($size KiB)"
@@ -166,7 +131,7 @@ mkdir -p "$OUTPUT_DIR"
 # -----------------------
 
 load_sources
-load_files boot util common
+load_files boot util common "${SIZES[@]}"
 fetch_sources
 prepare_archive_manifest
 prepare_boot_sector
