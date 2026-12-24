@@ -66,7 +66,7 @@ try_file () {
 # Function: build_images
 # Add files in files.conf order. Retry a group on a new disk if necessary.
 build_images () {
-  local payload size number boot file dependencies
+  local payload size number boot file dependencies IMAGE
 
   [ -f "$DEPENDENCIES_FILE" ] || die "missing dependency table: $DEPENDENCIES_FILE"
 
@@ -116,6 +116,7 @@ build_images () {
 
 parse_args "$@"
 check_tools
+check_metadata
 
 mkdir -p "$CACHE_DIR"
 STAGE_DIR="$(mktemp -d "$BUILD_DIR/stage.XXXXXX")"
