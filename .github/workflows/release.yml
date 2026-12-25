@@ -1,4 +1,5 @@
-name: Draft FreeDOS "PC DOS 1.1 Homage Edition" release
+name: Draft release
+run-name: Draft ${{ github.event.repository.name }} release
 
 on:
   push:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+    secrets: inherit
 
   release:
     needs: build
@@ -25,14 +27,14 @@ jobs:
       - name: Download disk images and manifests
         uses: actions/download-artifact@v4
         with:
-          name: TPC-FreeDOS-PCDOS1.1-HomageEdition
+          name: ${{ github.event.repository.name }}
           path: images
 
       - name: Prepare release packages
         run: |
           mkdir -p release
-          for size in 160 180 320 380; do
-            zip -j "release/TPC-FreeDOS-PCDOS1.1-HomageEdition-${GITHUB_REF_NAME}-${size}K.zip" \
+          for size in 160 180 320 360; do
+            zip -j "release/${{ github.event.repository.name }}-${GITHUB_REF_NAME}-${size}K.zip" \
               images/"$size"/*.img \
               images/"$size"/*.img.manifest.txt \
               THIRD_PARTY_NOTICES.txt
