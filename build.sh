@@ -84,7 +84,7 @@ build_images () {
 
     number=1
     boot=yes
-    printf -v IMAGE '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
+    printf -v IMAGE '%s/%s/DISK%02d.%s.img' "$OUTPUT_DIR" "$size" "$number" "$size"
     make_image "$IMAGE" "$size" "FDPCD11HE_$number" "$boot"
     DISK_FILES=()
 
@@ -99,7 +99,7 @@ build_images () {
         finish_image "$payload" "$IMAGE" "$size" "$boot" "${DISK_FILES[@]}"
         number=$((number + 1))
         boot=no
-        printf -v IMAGE '%s/%sK/DISK%02d.%s.IMG' "$OUTPUT_DIR" "$size" "$number" "$size"
+        printf -v IMAGE '%s/%s/DISK%02d.%s.img' "$OUTPUT_DIR" "$size" "$number" "$size"
         make_image "$IMAGE" "$size" "FDPCD11HE_$number" "$boot"
         DISK_FILES=()
         try_file "$payload" "$IMAGE" "$file" "$dependencies" ||
