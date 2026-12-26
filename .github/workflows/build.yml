@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y mtools upx-ucl curl unzip libdigest-sha-perl greaseweezle
+          sudo apt-get install -y mtools upx-ucl curl unzip libdigest-sha-perl greaseweazle
           
       - name: Install Deark
         run: |
