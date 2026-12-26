@@ -6,9 +6,12 @@
 #
 # Project configuration:
 #   PROJECT_NAME, VERSION, RESERVE (bytes)
-#   REFRESH (ask/yes/no), CLEAN_METADATA (ask/yes/no; defaults to ask)
+#
+# Optional build option overrides (defaults below):
+#   REFRESH, CLEAN_METADATA (ask/yes/no)
 #   UPX_MODE (YES/NO/SELECT)
-#   UPX_SELECTION (format array for SELECT; unset or empty selects none)
+#   UPX_SELECTION (format array for SELECT; empty selects none)
+#   BUILD_HFE, BUILD_KRYOFLUX (yes/no)
 #
 # Directory and configuration paths:
 #   PROJECT_DIR, BUILD_DIR, CACHE_DIR, IMAGE_DIR, DISTFILES_DIR
@@ -23,8 +26,16 @@
 # Library-managed variables:
 #   UPX, PAYLOAD_FILES, PAYLOAD_TARGETS, SELECTED_FILES
 
-BUILD_LIB_COMMON__VER="0.2.8"
+BUILD_LIB_COMMON__VER="0.2.9"
+
+# Default build options.
+# Callers may override these before sourcing common.sh.
+REFRESH="${REFRESH:-ask}"
+UPX_MODE="${UPX_MODE:-YES}"
+declare -p UPX_SELECTION >/dev/null 2>&1 || UPX_SELECTION=()
 CLEAN_METADATA="${CLEAN_METADATA:-ask}"
+BUILD_HFE="${BUILD_HFE:-no}"
+BUILD_KRYOFLUX="${BUILD_KRYOFLUX:-no}"
 
 # Function: die
 # Print a fatal error and stop the build.
@@ -41,6 +52,7 @@ usage () {
   cat <<'USAGE'
 Usage: ./build.sh [--refresh | --no-refresh] [--disable-upx | --enable-upx]
                   [--clean-metadata | --no-clean-metadata]
+                  [--build-hfe] [--build-kryoflux]
        ./build.sh --version
        ./build.sh --help
 
@@ -50,11 +62,13 @@ Usage: ./build.sh [--refresh | --no-refresh] [--disable-upx | --enable-upx]
   --enable-upx         Compress marked executables for all builds.
   --clean-metadata     Delete macOS metadata files without asking.
   --no-clean-metadata  Abort if macOS metadata files are found.
+  --build-hfe          Also create HxC HFE images.
+  --build-kryoflux     Also create KryoFlux stream files.
   --version            Display the builder version.
   --help               Display this help.
 
-* Without a refresh option, asks to refresh already cached ZIP archives.
-* Without a metadata option, asks before deleting macOS metadata files.
+* By default, asks to refresh already cached ZIP archives.
+* By default, asks before deleting macOS metadata files.
 USAGE
 }
 
@@ -63,16 +77,18 @@ USAGE
 # Parameters:
 # - $@: Command line arguments
 parse_args () {
-  local upx_option="" metadata_option=""
+  local refresh_option="" upx_option="" metadata_option=""
 
   while [ "$#" -gt 0 ]; do
     case "$1" in
       --refresh)
-        [ "$REFRESH" != no ] || die 'conflicting refresh options'
+        [ "$refresh_option" != no ] || die 'conflicting refresh options'
+        refresh_option=yes
         REFRESH=yes
         ;;
       --no-refresh)
-        [ "$REFRESH" != yes ] || die 'conflicting refresh options'
+        [ "$refresh_option" != yes ] || die 'conflicting refresh options'
+        refresh_option=no
         REFRESH=no
         ;;
       --disable-upx)
@@ -94,6 +110,12 @@ parse_args () {
         [ "$metadata_option" != yes ] || die 'conflicting metadata options'
         metadata_option=no
         CLEAN_METADATA=no
+        ;;
+      --build-hfe)
+        BUILD_HFE=yes
+        ;;
+      --build-kryoflux)
+        BUILD_KRYOFLUX=yes
         ;;
       --version)
         echo "$PROJECT_NAME $VERSION"
@@ -118,7 +140,7 @@ parse_args () {
 check_tools () {
   local tool
 
-  for tool in curl unzip dd mktemp awk wc tr cp mformat mcopy mdir shasum tee deark find "$@"; do
+  for tool in curl unzip dd mktemp awk wc tr cp mformat mcopy mdir shasum tee deark find gw "$@"; do
     command -v "$tool" >/dev/null || die "required tool missing: $tool"
   done
   UPX="$(command -v upx || command -v upx-ucl)" || die "required tool missing: upx"
@@ -714,8 +736,29 @@ copy_payload () {
   fi
 }
 
+# Function: convert_image
+# Create the requested additional formats from the completed raw floppy image.
+# Parameters:
+# - $1: Image path
+# - $2: Size in KiB
+convert_image () {
+  local img="$1" size="$2"
+  local base="${img%.*}"
+
+  if [ "$BUILD_HFE" = yes ]; then
+    gw convert --format "ibm.$size" "$img" "$base.hfe" || die "cannot create HFE image: $img"
+    [ -s "$base.hfe" ] || die "missing HFE image: $base.hfe"
+  fi
+
+  if [ "$BUILD_KRYOFLUX" = yes ]; then
+    mkdir -p "$base.kryoflux" || die "cannot create KryoFlux directory: $base.kryoflux"
+    gw convert --format "ibm.$size" "$img" "$base.kryoflux/track00.0.raw" || die "cannot create KryoFlux streams: $img"
+    [ -s "$base.kryoflux/track00.0.raw" ] || die "missing KryoFlux streams: $base.kryoflux"
+  fi
+}
+
 # Function: finish_image
-# Write the manifest and report after all files have been added.
+# Write the manifest and report, then create the requested additional formats.
 finish_image () {
   local payload="$1" img="$2" size="$3" boot="$4" actual
   shift 4
@@ -729,6 +772,8 @@ finish_image () {
     echo "format: ${img##*/} ($size KiB)"
     mdir -i "$img" :: || die "cannot list image: $img"
   } | tee -a "$img.manifest.txt" || die "cannot write image report: $img"
+
+  convert_image "$img" "$size"
 }
 
 # Function: compress_payload

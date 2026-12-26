@@ -16,9 +16,9 @@ FILES_FILE="$PROJECT_DIR/files.conf"
 DEPENDENCIES_FILE="$PROJECT_DIR/dependencies.conf"
 DISTFILES_DIR="$PROJECT_DIR/DISTFILES"
 RESERVE=4096
-REFRESH=ask
-UPX_MODE=YES
 SIZES=(160 180 320 360)
+
+# Use the build option defaults from lib/build/common.sh.
 
 PINS=()
 FILE_ROWS=()

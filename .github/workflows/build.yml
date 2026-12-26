@@ -58,8 +58,8 @@ jobs:
           fi
 
       - name: Build disk images
-        run: bash ./build.sh --no-refresh
-
+        run: bash ./build.sh --no-refresh --build-hfe --build-kryoflux
+  
       - name: Upload disk images and manifests
         uses: actions/upload-artifact@v4
         with:
