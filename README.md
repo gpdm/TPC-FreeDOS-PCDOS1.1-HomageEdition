@@ -19,7 +19,44 @@ making it happen for fun.
 You can download the disk images for 160K, 180K, 320K and 360K
 floppies from the [release section](https://github.com/gpdm/TPC-FreeDOS-PCDOS1.1-HomageEdition/releases).
 
-Intermediate builds are available through [GitHub Actions](https://github.com/gpdm/TPC-FreeDOS-PCDOS1.1-HomageEdition/actions)
+Disk images are provided as raw sector images (IMG), HxC floppy
+emulator images (HFE) and KryoFlux stream files.
+
+Intermediate builds are available through
+[GitHub Actions](https://github.com/gpdm/TPC-FreeDOS-PCDOS1.1-HomageEdition/actions).
+
+## Writing the Disk Images to Floppy Disks
+
+### Using dd
+
+Okay, that one is obvious, write the RAW images directly to a floppy disk like so:
+
+```bash
+sudo dd if=DISK01.360.img of=/dev/fd0 bs=512 conv=fsync
+```
+
+### Using Greaseweazle
+
+Write the HFE images directly like so:
+
+```bash
+gw write DISK01.360.hfe
+```
+
+For further information, refer to the
+[Greaseweazle documentation](https://github.com/keirf/greaseweazle/wiki).
+
+### Using KryoFlux
+
+The KryoFlux stream files can be written using the DiskTool Console (DTC),
+specifying the first stream file:
+
+```bash
+dtc -ftrack00.0.raw -w
+```
+
+For further information, refer to the
+[KryoFlux documentation](https://www.kryoflux.com/).
 
 
 # What's included?
@@ -64,6 +101,8 @@ them Microsoft's own [MS-DOS repository](https://github.com/microsoft/MS-DOS).
 
 Microsoft did however also open source [GWBASIC](https://github.com/microsoft/GW-BASIC).
 Hence I include [Tk Chia's GWBASIC](https://codeberg.org/tkchia/GW-BASIC).
+
+This makes the distro run universally even on non-IBM systems without ROM BASIC.
 
 (2) The .BAS files are the original files as included over 40 years ago
 and open-sourced by Microsoft in their [MS-DOS repository](https://github.com/microsoft/MS-DOS).
