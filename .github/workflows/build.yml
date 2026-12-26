@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
 
     steps:
@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y mtools upx-ucl curl unzip libdigest-sha-perl
+          sudo apt-get install -y mtools upx-ucl curl unzip libdigest-sha-perl greaseweezle
           
       - name: Install Deark
         run: |
