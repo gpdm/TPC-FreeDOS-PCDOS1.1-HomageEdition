@@ -53,6 +53,8 @@ jobs:
 
       - name: Provide cached packages (if any) from artifactory
         run: |
+          find .artifactory/CachedPackages/
+          
           if [ -d ".artifactory/CachedPackages/${{ github.event.repository.name }}" ]; then
             mv -v .artifactory/CachedPackages/${{ github.event.repository.name }}/* BUILD/cache/ 2>/dev/null || true
           fi
