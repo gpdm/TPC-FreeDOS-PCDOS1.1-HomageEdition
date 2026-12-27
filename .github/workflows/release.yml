@@ -37,7 +37,7 @@ jobs:
             cp THIRD_PARTY_NOTICES.txt "images/$size/"
             (
               cd "images/$size"
-              zip -r "../../release/${{ github.event.repository.name }}-${GITHUB_REF_NAME}-${size}K.zip" .
+              zip -r "../../release/${{ github.event.repository.name }}-${GITHUB_REF_NAME}-${size}K.ZIP" .
             )
           done
 
@@ -45,5 +45,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" release/*.zip \
-            --draft --verify-tag --generate-notes
+          NOTES=$(cat <<'EOF'
+          ## Release Notes
+
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+          ## Changelog
+          EOF
+          )
+
+          gh release create "$GITHUB_REF_NAME" release/*.ZIP \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "${{ github.event.repository.name }} ${GITHUB_REF_NAME#v}" \
+            --draft \
+            --verify-tag \
+            --notes "$NOTES" \
+            --generate-notes

@@ -26,7 +26,7 @@
 # Library-managed variables:
 #   UPX, PAYLOAD_FILES, PAYLOAD_TARGETS, SELECTED_FILES
 
-BUILD_LIB_COMMON__VER="0.2.9"
+BUILD_LIB_COMMON__VER="0.3.0"
 
 # Default build options.
 # Callers may override these before sourcing common.sh.
@@ -574,7 +574,7 @@ prepare_archive_manifest () {
   sleep 1
 
   {
-    echo 'Upstream archives:' || return 1
+    printf 'Upstream archives:\n\n' || return 1
     for row in "${PINS[@]}"; do
       IFS='|' read -r id name url digest ver lic <<< "$row"
       case "$digest" in
@@ -610,7 +610,7 @@ exit_function () {
 }
 
 # Function: write_manifest
-# Record the distribution identity, archive provenance and payload hashes.
+# Write the complete image or portable distribution manifest.
 # Parameters:
 # - $1: Payload directory
 # - $2: Image or ZIP archive path
@@ -621,11 +621,17 @@ exit_function () {
 write_manifest () {
   local payload="$1" artifact="$2" size="$3" boot="$4" actual="$5"
   local file kind=image archive_bytes built_utc artifact_digest n digest
+  local manifest="${artifact%.*}.manifest.txt" format payload_title
   shift 5
 
   if [ "$size" = PORTABLE ]; then
     kind=archive
     archive_bytes="$(bytes "$artifact")" || die "cannot read archive size: $artifact"
+    format="${artifact##*/} ($archive_bytes bytes)"
+    payload_title="Portable payload (bytes):"
+  else
+    format="${artifact##*/} ($size KiB)"
+    payload_title="$size KiB payload (bytes):"
   fi
   built_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)" || die "cannot determine build date"
   artifact_digest="$(checksum 256 "$artifact")" || die "cannot checksum artifact: $artifact"
@@ -644,16 +650,32 @@ write_manifest () {
     fi
     echo "built_utc: $built_utc" || return 1
     echo "${kind}_sha256: $artifact_digest" || return 1
-    echo || return 1
-    cat "$ARCHIVE_MANIFEST_FILE" || die "cannot read archive manifest: $ARCHIVE_MANIFEST_FILE"
-    echo || return 1
-    echo 'Files (bytes, SHA256):' || return 1
+  } > "$manifest" || return 1
+
+  {
+    printf '\n\nformat: %s\n\n' "$format" || return 1
+    # Keep internal listing spacing, but remove leading and trailing blank lines.
+    {
+      if [ "$kind" = image ]; then
+        mdir -i "$artifact" :: || die "cannot list image: $artifact"
+      else
+        (cd "${artifact%/*}" && unzip -l "${artifact##*/}") || die "cannot list archive: $artifact"
+      fi
+    } | awk 'NF { while (blank > 0) { print ""; blank-- } print; seen=1; next } seen { blank++ }' || return 1
+    printf '\n\n%s\n\n' "$payload_title" || return 1
+    report_payload "$payload" "$@" || die "cannot write payload report: $artifact"
+  } | tee -a "$manifest" || return 1
+
+  {
+    printf '\n\nFiles (bytes, SHA256):\n\n' || return 1
     for file in "$@"; do
       n="$(bytes "$payload/$file")" || die "cannot read file size: $file"
       digest="$(checksum 256 "$payload/$file")" || die "cannot checksum file: $file"
       printf '%s %s %s\n' "$file" "$n" "$digest" || return 1
     done
-  } > "$artifact.manifest.txt"
+    printf '\n\n' || return 1
+    cat "$ARCHIVE_MANIFEST_FILE" || die "cannot read archive manifest: $ARCHIVE_MANIFEST_FILE"
+  } >> "$manifest"
 }
 
 # Function: validate_boot_payload
@@ -765,13 +787,6 @@ finish_image () {
 
   actual="$(free_bytes "$img")" || die "cannot determine free space: ${img##*/}"
   write_manifest "$payload" "$img" "$size" "$boot" "$actual" "$@" || die "cannot write manifest: $img"
-  {
-    echo
-    echo "$size KiB payload (bytes):"
-    report_payload "$payload" "$@" || die "cannot write payload report: $img"
-    echo "format: ${img##*/} ($size KiB)"
-    mdir -i "$img" :: || die "cannot list image: $img"
-  } | tee -a "$img.manifest.txt" || die "cannot write image report: $img"
 
   convert_image "$img" "$size"
 }
